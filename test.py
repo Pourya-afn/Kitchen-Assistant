@@ -1,116 +1,117 @@
-import sys
-import structure  # Bridge module to the backend/database layers
+import tkinter as tk
+from tkinter import messagebox
+import structure
 
 
-def test_structure_auth_and_session():
-    print("\n--- Test Auth & Session (via structure) ---")
-    print("1. Sign up (sign_up)")
-    print("2. Login & auto-sync on user switch (login)")
-    print("3. Get last user (get_last_user)")
-    print("4. Set last user (set_last_user)")
-    print("5. Check internet connection (check_internet_connection)")
-    print("0. Back")
+class FlowTestApp:
+    def __init__(self, root: tk.Tk) -> None:
+        self.root = root
+        self.root.title("Login & Subscription Flow Test")
+        self.root.geometry("350x240")
 
-    sub_choice = input("Select an option: ").strip()
+        self.retry_window: tk.Toplevel | None = None
 
-    match sub_choice:
-        case "1":
-            user = input("Username: ").strip()
-            password = input("Password: ").strip()
-            try:
-                res = structure.sign_up(user, password)
-                print("sign_up result:", res)
-            except Exception as e:
-                print("Sign up error:", e)
+        tk.Label(root, text="Username:").pack(pady=(15, 2))
+        self.username_entry = tk.Entry(root)
+        self.username_entry.pack()
 
-        case "2":
-            user = input("Username: ").strip()
-            password = input("Password: ").strip()
-            try:
-                res = structure.login(user, password)
-                print("login result:", res)
-                print("Current active user:", structure.get_last_user())
-            except Exception as e:
-                print("Login error:", e)
+        tk.Label(root, text="Password:").pack(pady=(8, 2))
+        self.password_entry = tk.Entry(root, show="*")
+        self.password_entry.pack()
 
-        case "3":
-            print("Last recorded user:", structure.get_last_user())
+        self.login_btn = tk.Button(
+            root,
+            text="Login",
+            command=self.on_login_click,
+        )
+        self.login_btn.pack(pady=14)
 
-        case "4":
-            user = input("Username to record in session: ").strip()
-            structure.set_last_user(user)
-            print("Session file updated.")
+        self.status_label = tk.Label(root, text="Ready", fg="blue", wraplength=310)
+        self.status_label.pack(pady=(4, 0))
 
-        case "5":
-            print("Internet connection status:", structure.check_internet_connection())
+    def on_login_click(self) -> None:
+        username = self.username_entry.get().strip()
+        password = self.password_entry.get().strip()
 
-        case "0":
+        status = backend_flow.login_process(username, password)
+        self.handle_status(status)
+
+    def open_retry_panel(self) -> None:
+        if self.retry_window is not None and self.retry_window.winfo_exists():
+            self.retry_window.lift()
             return
 
-        case _:
-            print("Invalid option.")
+        self.retry_window = tk.Toplevel(self.root)
+        self.retry_window.title("Internet Error - Retry")
+        self.retry_window.geometry("280x140")
+        self.retry_window.transient(self.root)
+        self.retry_window.grab_set()
 
+        tk.Label(
+            self.retry_window,
+            text="No internet connection.\nClick Retry to continue pending action.",
+            wraplength=250,
+        ).pack(pady=(16, 12))
 
-def test_inventory_via_structure():
-    print("\n--- Test User Inventory (via structure) ---")
-    print("1. Add / increase ingredient quantity")
-    print("2. Get user inventory")
-    print("0. Back")
+        retry_btn = tk.Button(
+            self.retry_window,
+            text="Retry",
+            command=self.on_retry_click,
+        )
+        retry_btn.pack()
 
-    sub_choice = input("Select an option: ").strip()
+    def close_retry_panel(self) -> None:
+        if self.retry_window is not None and self.retry_window.winfo_exists():
+            self.retry_window.grab_release()
+            self.retry_window.destroy()
+        self.retry_window = None
 
-    match sub_choice:
-        case "1":
-            if not hasattr(structure, "add_item"):
-                print("Function 'add_item' is not defined in 'structure' yet.")
-                return
-            username = input("Username: ").strip()
-            ing_id = int(input("Ingredient ID (ing_id): ").strip())
-            quantity = float(input("Quantity: ").strip())
-            try:
-                res = structure.add_item(username, ing_id, quantity)
-                print("Add item result:", res)
-            except Exception as e:
-                print("Error adding item:", e)
+    def on_retry_click(self) -> None:
+        # مستقیماً چک اینترنت را صدا می‌زند تا pending_action اجرا و نتیجه برگشت داده شود
+        result = backend_flow.check_internet_connection()
+        self.handle_status(result)
 
-        case "2":
-            if not hasattr(structure, "get_inventory"):
-                print("Function 'get_inventory' is not defined in 'structure' yet.")
-                return
-            username = input("Username: ").strip()
-            try:
-                items = structure.get_inventory(username)
-                print("User inventory:", items)
-            except Exception as e:
-                print("Error reading inventory:", e)
+    def open_subscription_panel(self) -> None:
+        messagebox.showwarning(
+            "Subscription Expired",
+            "Your subscription has expired. Redirecting to subscription panel...",
+        )
 
-        case "0":
-            return
+    def handle_status(self, status: str | None) -> None:
+        if status == "INVALID_LOGIN":
+            self.status_label.config(text="Invalid username or password.", fg="red")
 
-        case _:
-            print("Invalid option.")
+        elif status == "INTERNET_ERROR" or status == "NO_CONNECTION":
+            self.status_label.config(
+                text="Internet error! Waiting for Retry...",
+                fg="dark orange",
+            )
+            self.open_retry_panel()
 
+        elif status == "SUB_ERROR":
+            self.close_retry_panel()
+            self.status_label.config(text="Subscription expired or invalid.", fg="red")
+            self.open_subscription_panel()
 
-def main():
-    while True:
-        print("\n=== Backend Test Menu (structure layer) ===")
-        print("1. Test Auth & Session")
-        print("2. Test Inventory Operations")
-        print("0. Exit")
+        elif status == "SUCCESS":
+            self.close_retry_panel()
+            current = getattr(backend_flow, "_current_user", None)
+            self.status_label.config(
+                text=f"SUCCESS! Current user: {current}",
+                fg="green",
+            )
+            messagebox.showinfo("Success", f"Login completed for user: {current}")
 
-        choice = input("Enter option number: ").strip()
+        elif status == "CONNECTED":
+            # اگر اینترنت وصل شد ولی هیچ pending_action فعالی نبود
+            self.close_retry_panel()
+            self.status_label.config(text="Internet connected.", fg="green")
 
-        match choice:
-            case "1":
-                test_structure_auth_and_session()
-            case "2":
-                test_inventory_via_structure()
-            case "0":
-                print("Exiting test menu.")
-                sys.exit(0)
-            case _:
-                print("Invalid option.")
+        else:
+            self.status_label.config(text=f"Status: {status}", fg="gray")
 
 
 if __name__ == "__main__":
-    main()
+    root = tk.Tk()
+    app = FlowTestApp(root)
+    root.mainloop()

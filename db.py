@@ -21,7 +21,7 @@ def add_user(info):
         with get_connection() as mydb:
             with mydb.cursor() as mycursor:
                 placeholders = ", ".join(["%s"] * len(info))
-                sql_str = f"INSERT INTO users (username, password) VALUES ({placeholders})"
+                sql_str = f"INSERT INTO users (username, password, sub) VALUES ({placeholders})"
                 mycursor.execute(sql_str, info)
                 mydb.commit()
     except sql.Error as err:
@@ -69,3 +69,19 @@ def sync_inventory_to_mysql(username, local_items):
         return False
 
 
+def get_sub(user):
+    try:
+        with get_connection() as mydb:
+            with mydb.cursor() as mycursor:
+                sql_str = "SELECT sub FROM users WHERE username = %s"
+                mycursor.execute(sql_str, (user,))
+                result = mycursor.fetchone()
+
+                if result is None:
+                    return None
+
+                return result[0]
+
+    except sql.Error as err:
+        print(f"error: {err}")
+        return None
