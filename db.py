@@ -15,7 +15,6 @@ def get_connection():
         charset="utf8mb4",
     )
 
-
 def add_user(info):
     try:
         with get_connection() as mydb:
@@ -26,7 +25,6 @@ def add_user(info):
                 mydb.commit()
     except sql.Error as err:
         raise err
-
 
 def check_user(info):
     try:
@@ -81,3 +79,18 @@ def get_sub(user):
     except sql.Error as err:
         print(f"error: {err}")
         return None
+
+def get_user_central_inventory(username):
+  """دریافت تمام اقلام یخچال یک کاربر از جدول مرکزی central_inventory در MySQL"""
+  try:
+    with get_connection() as mydb:
+      with mydb.cursor() as mycursor:
+        sql_str = (
+            "SELECT ing_id, value FROM central_inventory WHERE username = %s"
+        )
+        mycursor.execute(sql_str, (username,))
+        rows = mycursor.fetchall()
+        return rows
+  except sql.Error as err:
+    print(f"{err}")
+    return None

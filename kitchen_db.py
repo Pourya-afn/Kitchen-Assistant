@@ -58,7 +58,6 @@ def delete_local_db(username):
         except OSError as e:
             print(f"خطا در حذف دیتابیس محلی {username}: {e}")
 
-
 def delete_item(username, ing_id, quantity):
   """کاهش مقدار یک ماده اولیه در یخچال محلی و حذف ردیف در صورت رسیدن به صفر یا کمتر"""
   db_path = get_db_path(username)
@@ -75,3 +74,26 @@ def delete_item(username, ing_id, quantity):
       conn.commit()
   except sqlite3.Error as e:
     print(f"خطا در کاهش یا حذف اطلاعات از دیتابیس محلی: {e}")
+
+def load_local_database(username,items):
+    """ریختن لیست اقلام [(ing_id, quantity), ...] در دیتابیس محلی کاربر"""
+    db_path = get_db_path(username)
+    if not items:
+        return True
+    try:
+        with sqlite3.connect(db_path) as conn:
+            cursor = conn.cursor()
+            cursor.executemany(
+                """
+                      INSERT INTO inventory (ing_id, quantity)
+                      VALUES (?, ?)
+                      ON CONFLICT(ing_id) DO UPDATE SET quantity = excluded.quantity
+                  """,
+                items,
+            )
+            conn.commit()
+            return True
+    except sqlite3.Error as e:
+        print(f"خطا در پر کردن دیتابیس محلی برای {username}: {e}")
+        return False
+

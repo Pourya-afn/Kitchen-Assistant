@@ -69,7 +69,11 @@ def switch_user():
     else:
         sync_set()
         if subscription_check():
-            return "SUCCESS"
+            status = download_local_database()
+            if status == "SUCCESS":
+                return "SUCCESS"
+            else:
+                return "INTERNET_ERROR"
         else:
             return "SUB_ERROR"
 
@@ -82,9 +86,9 @@ def pending_action_handler():
         case "switch_user":
             return switch_user()
 
-        # case "expired":
-        #     print("Subscription expired")
-        #
+        case "download_local_database":
+            return download_local_database()
+
         # case "blocked":
         #     print("User is blocked")
 
@@ -129,3 +133,29 @@ def set_current_user():
     _current_user = _pending_user
     _pending_user = None
 
+def download_local_database():
+    global _pending_action
+    global _current_user
+    internet_status = check_internet_connection()
+    if internet_status == "NO_CONNECTION":
+        _pending_action = "download_local_database"
+        return "INTERNET_ERROR"
+    else:
+        datas = kitchen_db.init_db(_current_user)
+        kitchen_db.load_local_database(_current_user, datas)
+        return "SUCCESS"
+
+
+#---------------------------------------------------------------------------------
+# Manual Kitchen Update
+
+
+# called by FRONTEND
+def manual_delete(ing_id, quantity):
+    kitchen_db.add_item(_current_user, ing_id, quantity)
+
+# called by FRONTEND
+def manual_add(ing_id, quantity):
+    kitchen_db.delete_item(_current_user, ing_id, quantity)
+
+#---------------------------------------------------------------------------------

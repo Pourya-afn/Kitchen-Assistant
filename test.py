@@ -33,7 +33,7 @@ class FlowTestApp:
         username = self.username_entry.get().strip()
         password = self.password_entry.get().strip()
 
-        status = backend_flow.login_process(username, password)
+        status = structure.login_process(username, password)
         self.handle_status(status)
 
     def open_retry_panel(self) -> None:
@@ -68,7 +68,7 @@ class FlowTestApp:
 
     def on_retry_click(self) -> None:
         # مستقیماً چک اینترنت را صدا می‌زند تا pending_action اجرا و نتیجه برگشت داده شود
-        result = backend_flow.check_internet_connection()
+        result = structure.check_internet_connection()
         self.handle_status(result)
 
     def open_subscription_panel(self) -> None:
@@ -95,7 +95,7 @@ class FlowTestApp:
 
         elif status == "SUCCESS":
             self.close_retry_panel()
-            current = getattr(backend_flow, "_current_user", None)
+            current = getattr(structure, "_current_user", None)
             self.status_label.config(
                 text=f"SUCCESS! Current user: {current}",
                 fg="green",
