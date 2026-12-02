@@ -39,9 +39,6 @@ def check_user(info):
     except sql.Error as err:
         raise err
 
-
-
-
 def sync_inventory_to_mysql(username, local_items):
     """
     سینک کردن دیتابیس محلی با MySQL به روش ساده و امن (Upsert)
@@ -67,7 +64,6 @@ def sync_inventory_to_mysql(username, local_items):
     except sql.Error as err:
         print(f"erorr: {err}")
         return False
-
 
 def get_sub(user):
     try:

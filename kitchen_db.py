@@ -57,3 +57,21 @@ def delete_local_db(username):
             os.remove(db_path)
         except OSError as e:
             print(f"خطا در حذف دیتابیس محلی {username}: {e}")
+
+
+def delete_item(username, ing_id, quantity):
+  """کاهش مقدار یک ماده اولیه در یخچال محلی و حذف ردیف در صورت رسیدن به صفر یا کمتر"""
+  db_path = get_db_path(username)
+  try:
+    with sqlite3.connect(db_path) as conn:
+      cursor = conn.cursor()
+      cursor.execute(
+          "UPDATE inventory SET quantity = quantity - ? WHERE ing_id = ?",
+          (quantity, ing_id),
+      )
+      cursor.execute(
+          "DELETE FROM inventory WHERE ing_id = ? AND quantity <= 0", (ing_id,)
+      )
+      conn.commit()
+  except sqlite3.Error as e:
+    print(f"خطا در کاهش یا حذف اطلاعات از دیتابیس محلی: {e}")

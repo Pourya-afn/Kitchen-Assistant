@@ -9,6 +9,21 @@ SESSION_FILE = "current_session_user.txt"
 _current_user = None
 _pending_user = None
 _pending_action = None
+#-------------------------------------------------------------------------------
+
+def check_internet_connection():
+    try:
+        socket.create_connection(("8.8.8.8", 53), timeout=3)
+        action_result = pending_action_handler()
+        if action_result is not None:
+            return action_result  # مثلاً "SUB_ERROR" یا "SUCCESS" را به فرانت بفرست
+        return "CONNECTED"
+    except OSError:
+        return "NO_CONNECTION"
+
+#-------------------------------------------------------------------------------
+#Sign-up & Log-in process
+
 
 # called by FRONTEND
 def sign_up(user, password):
@@ -79,7 +94,6 @@ def pending_action_handler():
         return
 
 def subscription_check():
-    global _current_user
     today = date.today()
 
     with open("current_session_user.txt", "r") as file:
@@ -92,10 +106,10 @@ def subscription_check():
 
 def sync_set():
     last_user = get_last_user() # کاربر قبل لاگین الان
-    items = None # لیست اقلام داخل لوکال
     if last_user is not None:
+        items = kitchen_db.get_inventory(last_user)
         db.sync_inventory_to_mysql(last_user, items)
-        #delete last user db here
+        kitchen_db.delete_local_db(last_user)
     set_current_user()
 
 def get_last_user():
@@ -104,7 +118,6 @@ def get_last_user():
             data = f.read().strip()
             return data.split(",")[0].strip() if data else None
     return None
-
 
 def set_current_user():
     global _current_user
@@ -116,39 +129,3 @@ def set_current_user():
     _current_user = _pending_user
     _pending_user = None
 
-
-def check_internet_connection():
-    try:
-        socket.create_connection(("8.8.8.8", 53), timeout=3)
-        action_result = pending_action_handler()
-        if action_result is not None:
-            return action_result  # مثلاً "SUB_ERROR" یا "SUCCESS" را به فرانت بفرست
-        return "CONNECTED"
-    except OSError:
-        return "NO_CONNECTION"
-
-# ۲. اگر کاربر جدیدی است که با کاربر قبلی فرق دارد
-# if last_user and last_user != user:
-#     # بررسی اتصال به اینترنت برای جلوگیری از دست رفتن داده‌های کاربر قبلی
-#     if not check_internet_connection():
-#         return False,
-#
-#     # استخراج داده‌های کاربر قبلی از دیتابیس محلی‌اش
-#     old_user_items = kitchen_db.get_inventory(last_user)
-#
-#     # سینک کردن داده‌های کاربر قبلی به سرور مرکزی (با متد ساده‌ی شما)
-#     sync_success = db.sync_inventory_to_mysql(last_user, old_user_items)
-#
-#     if sync_success:
-#         # بعد از سینک موفق، فایل دیتابیس یوزر قبلی را پاک می‌کنیم
-#         kitchen_db.delete_local_db(last_user)
-#     else:
-#         return False
-#
-# # ۳. آماده‌سازی دیتابیس محلی برای کاربرِ جدید (اگر وجود نداشته باشد ساخته می‌شود)
-# kitchen_db.init_db(user)
-#
-# # ۴. آپدیت کردن فایل نشستِ آخرین کاربر
-# set_last_user(user)
-#
-# return True
