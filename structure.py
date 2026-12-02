@@ -1,7 +1,7 @@
 import os
 import socket
 from datetime import date, timedelta, datetime
-
+import  pandas as pd
 import db
 import kitchen_db
 
@@ -9,6 +9,10 @@ SESSION_FILE = "current_session_user.txt"
 _current_user = None
 _pending_user = None
 _pending_action = None
+_pending_sub = None
+
+VOUCHER1 = "ABC10"
+VOUCHER2 = "XYZ10"
 #-------------------------------------------------------------------------------
 
 def check_internet_connection():
@@ -48,6 +52,31 @@ def login_process(user, password):
         _pending_user = user
         return switch_user()
 
+#called by FRONTEND
+def buy_subscription(voucher):
+    global VOUCHER1
+    global VOUCHER2
+    global _current_user
+    global _pending_action
+    global _pending_sub
+    internet_connection = check_internet_connection()
+
+    if internet_connection == "CONNECTED":
+        if (voucher == VOUCHER2) or (voucher == VOUCHER1) :
+            db.add_sub(30, _current_user)
+            set_current_user()
+            download_status = download_local_database()
+            if download_status == "SUCCESSFULL_DOWNLOAD":
+                return "SUCCESSFULL_BUY"
+            else:
+                return "INTERNET_ERROR"
+        else:
+            return "UNSUCCESSFULL_BUY"
+    else:
+        _pending_sub = 30
+        _pending_action = "buy_subscription"
+        return "INTERNET_ERROR"
+
 def check_login_info(user, password):
     return db.check_user((user, password))
 
@@ -69,16 +98,18 @@ def switch_user():
     else:
         sync_set()
         if subscription_check():
-            status = download_local_database()
-            if status == "SUCCESS":
-                return "SUCCESS"
+            download_status = download_local_database()
+            if download_status == "SUCCESSFULL_DOWNLOAD":
+                return "SUCCESSFULL_DOWNLOAD"
             else:
                 return "INTERNET_ERROR"
         else:
             return "SUB_ERROR"
 
+
 def pending_action_handler():
     global _pending_action
+    global _pending_sub
     action = _pending_action
     _pending_action = None
 
@@ -89,13 +120,18 @@ def pending_action_handler():
         case "download_local_database":
             return download_local_database()
 
-        # case "blocked":
-        #     print("User is blocked")
+        case "buy_subscription":
+            sub = _pending_sub
+            _pending_sub = None
+            return buy_subscription(sub)
+        case "download_recipes":
+
+            return download_recipes()
 
         case _:
             pass
     if action is None:
-        return
+        return None
 
 def subscription_check():
     today = date.today()
@@ -126,12 +162,19 @@ def get_last_user():
 def set_current_user():
     global _current_user
     global _pending_user
-    sub = db.get_sub(_pending_user)
 
-    with open(SESSION_FILE, "w") as file:
-        file.write(f"{_pending_user}, {sub}")
-    _current_user = _pending_user
-    _pending_user = None
+    if _pending_user is None :
+        sub = db.get_sub(_current_user)
+        with open(SESSION_FILE, "w") as file:
+            file.write(f"{_current_user}, {sub}")
+    else:
+        sub = db.get_sub(_pending_user)
+
+        with open(SESSION_FILE, "w") as file:
+            file.write(f"{_pending_user}, {sub}")
+        _current_user = _pending_user
+        _pending_user = None
+
 
 def download_local_database():
     global _pending_action
@@ -143,7 +186,7 @@ def download_local_database():
     else:
         datas = kitchen_db.init_db(_current_user)
         kitchen_db.load_local_database(_current_user, datas)
-        return "SUCCESS"
+        return "SUCCESSFULL_DOWNLOAD"
 
 
 #---------------------------------------------------------------------------------
@@ -159,3 +202,23 @@ def manual_add(ing_id, quantity):
     kitchen_db.delete_item(_current_user, ing_id, quantity)
 
 #---------------------------------------------------------------------------------
+#preparing for food suggestion
+
+#called by FRONTEND
+def download_recipes():
+    global _pending_action
+    if os.path.exists("recipes.csv"):
+        return "ALREADY_EXISTING"
+    else:
+        internet_status = check_internet_connection()
+        if internet_status == "CONNECTIED":
+            table_lists = ["recipes", "ing_needed", "ingredients"]
+            for table in table_lists:
+                rows, cols = db.download_recipe_database(table)
+                pd.DataFrame(rows, columns=cols).to_csv(
+                    f"{table}.csv", index=False, encoding="utf-8-sig"
+                )
+            return "SUCCESSFULL_RECIPES_DOWNLOAD"
+        else:
+            _pending_action = "download_recipes"
+            return "INTERNET_ERROR"

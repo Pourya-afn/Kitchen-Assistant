@@ -94,3 +94,34 @@ def get_user_central_inventory(username):
   except sql.Error as err:
     print(f"{err}")
     return None
+
+
+def add_sub(days, username):
+  try:
+    with get_connection() as mydb:
+      with mydb.cursor() as mycursor:
+        # اگر اشتراک کاربر قبلاً تمام شده باشد، از زمان حال (NOW()) حساب می‌کند؛
+        # در غیر این صورت، روزها را به تاریخ انقضای فعلی (sub) اضافه می‌کند.
+        sql_str = """
+                    UPDATE users
+                    SET sub = DATE_ADD(GREATEST(sub, NOW()), INTERVAL %s DAY)
+                    WHERE username = %s
+                """
+        mycursor.execute(sql_str, (days, username))
+        mydb.commit()
+        return mycursor.rowcount > 0
+  except sql.Error as err:
+    print(f"{username}: {err}")
+    return False
+
+def download_recipe_database(table_name):
+  try:
+    with get_connection() as mydb:
+      with mydb.cursor() as mycursor:
+        mycursor.execute(f"SELECT * FROM {table_name}")
+        rows = mycursor.fetchall()
+        cols = [desc[0] for desc in mycursor.description]
+        return rows, cols
+  except sql.Error as err:
+    print(f"{table_name}: {err}")
+    return [], []
