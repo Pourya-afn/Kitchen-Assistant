@@ -5,13 +5,16 @@ import os
 
 
 def get_user():
-    from  structure import _current_user
-    username = _current_user
-    return username
+    if os.path.exists("current_session_user.txt"):
+        with open("current_session_user.txt", "r") as f:
+            data = f.read().strip()
+            return data.split(",")[0].strip() if data else None
+    return None
 
 def get_kitchen_db():
   username = get_user()
-  rows = kitchen_db.get_inventory(username)
+  user_id = db.get_user_id(username)
+  rows = kitchen_db.get_inventory(user_id)
   df = pd.DataFrame(rows, columns=["ing_id", "quantity"])
 
 #called by FRONTEND

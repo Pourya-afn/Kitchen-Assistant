@@ -37,7 +37,7 @@ def check_user(info):
     except sql.Error as err:
         raise err
 
-def sync_inventory_to_mysql(username, local_items):
+def sync_inventory_to_mysql(last_user_id, local_items):
     """
     سینک کردن دیتابیس محلی با MySQL به روش ساده و امن (Upsert)
     local_items شامل لیستی از توپل‌هاست: [(ing_id, quantity), ...]
@@ -49,12 +49,12 @@ def sync_inventory_to_mysql(username, local_items):
             with mydb.cursor() as mycursor:
                 # فرض بر این است که جدولی به نام central_inventory با ستون‌های (username, ing_id, quantity) داریم
                 sql_str = """
-                    INSERT INTO central_inventory (username, ing_id, quantity)
+                    INSERT INTO central_inventory (user_id, ing_id, quantity)
                     VALUES (%s, %s, %s)
                     ON DUPLICATE KEY UPDATE quantity = VALUES(quantity)
                 """
                 # اضافه کردن username به هر رکورد برای تفکیک در سرور مرکزی
-                data_to_insert = [(username, item[0], item[1]) for item in local_items]
+                data_to_insert = [(last_user_id, item[0], item[1]) for item in local_items]
 
                 mycursor.executemany(sql_str, data_to_insert)
                 mydb.commit()
@@ -80,21 +80,20 @@ def get_sub(user):
         print(f"error: {err}")
         return None
 
-def get_user_central_inventory(username):
+def get_user_central_inventory(user_id):
   """دریافت تمام اقلام یخچال یک کاربر از جدول مرکزی central_inventory در MySQL"""
   try:
     with get_connection() as mydb:
       with mydb.cursor() as mycursor:
         sql_str = (
-            "SELECT ing_id, value FROM central_inventory WHERE username = %s"
+            "SELECT ing_id, quantity FROM central_inventory WHERE user_id = %s"
         )
-        mycursor.execute(sql_str, (username,))
+        mycursor.execute(sql_str, (user_id,))
         rows = mycursor.fetchall()
         return rows
   except sql.Error as err:
     print(f"{err}")
     return None
-
 
 def add_sub(days, username):
   try:
@@ -125,3 +124,14 @@ def download_recipe_database(table_name):
   except sql.Error as err:
     print(f"{table_name}: {err}")
     return [], []
+
+def get_user_id(username):
+  try:
+    with get_connection() as mydb:
+      with mydb.cursor() as mycursor:
+        sql_str = "SELECT user_id FROM users WHERE username = %s"
+        mycursor.execute(sql_str, (username,))
+        row = mycursor.fetchone()
+        return row[0] if row is not None else None
+  except sql.Error as err:
+    raise err
