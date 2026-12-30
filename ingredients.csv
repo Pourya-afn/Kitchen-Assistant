@@ -1,427 +1,417 @@
-ingredient,unit
-spinach,gram
-lettuce,gram
-kale,gram
-arugula,gram
-collard greens,gram
-mustard greens,gram
-watercress,gram
-swiss chard,gram
-romaine,gram
-bok choy,gram
-carrot,gram
-potato,gram
-beet,gram
-radish,gram
-turnip,gram
-parsnip,gram
-sweet potato,gram
-daikon,gram
-rutabaga,gram
-celeriac,gram
-broccoli,gram
-cauliflower,gram
-cabbage,gram
-brussels sprouts,gram
-kohlrabi,gram
-radicchio,gram
-savoy cabbage,gram
-onion,gram
-garlic,gram
-leek,gram
-shallot,gram
-scallion,gram
-chive,gram
-spring onion,gram
-ramps,gram
-pearl onion,gram
-elephant garlic,gram
-celery,gram
-asparagus,gram
-rhubarb,gram
-fennel,gram
-green onion,gram
-chard stalk,gram
-broccoli stem,gram
-bamboo shoots,gram
-lemongrass,gram
-black beans,gram
-kidney beans,gram
-pinto beans,gram
-navy beans,gram
-lima beans,gram
-cannellini beans,gram
-soybeans,gram
-adzuki beans,gram
-mung beans,gram
-fava beans,gram
-chickpeas,gram
-green peas,gram
-snow peas,gram
-snap peas,gram
-black-eyed peas,gram
-pigeon peas,gram
-yellow peas,gram
-split peas,gram
-white peas,gram
-field peas,gram
-red lentils,gram
-green lentils,gram
-yellow lentils,gram
-brown lentils,gram
-black lentils,gram
-orange lentils,gram
-french lentils,gram
-spanish pardina lentils,gram
-beluga lentils,gram
-golden lentils,gram
-sprouted chickpeas,gram
-sprouted lentils,gram
-sprouted soybeans,gram
-sprouted mung beans,gram
-sprouted adzuki beans,gram
-sprouted black beans,gram
-sprouted kidney beans,gram
-sprouted pinto beans,gram
-sprouted navy beans,gram
-sprouted green peas,gram
-chicken,gram
-turkey,gram
-duck,gram
-goose,gram
-quail,gram
-pheasant,gram
-guinea fowl,gram
-squab,gram
-ostrich,gram
-partridge,gram
-beef,gram
-pork,gram
-venison,gram
-lamb,gram
-mutton,gram
-bison,gram
-goat,gram
-elk,gram
-wild boar,gram
-caribou,gram
-salmon,gram
-shrimp,gram
-tuna,gram
-cod,gram
-haddock,gram
-crab,gram
-crab,gram
-lobster,gram
-scallop,gram
-mackerel,gram
-octopus,gram
-rabbit,gram
-deer,gram
-wild boar,gram
-pheasant,gram
-elk,gram
-buffalo,gram
-caribou,gram
-duck,gram
-squirrel,gram
-grouse,gram
-orange,gram
-lemon,gram
-lime,gram
-grapefruit,gram
-mandarin,gram
-tangerine,gram
-pomelo,gram
-kumquat,gram
-bergamot,gram
-yuzu,gram
-strawberry,gram
-blueberry,gram
-raspberry,gram
-blackberry,gram
-cranberry,gram
-goji berry,gram
-boysenberry,gram
-elderberry,gram
-mulberry,gram
-huckleberry,gram
-banana,gram
-pineapple,gram
-mango,gram
-papaya,gram
-coconut,gram
-guava,gram
-lychee,gram
-passion fruit,gram
-kiwi,gram
-dragon fruit,gram
-peach,gram
-plum,gram
-cherry,gram
-apricot,gram
-nectarine,gram
-black cherry,gram
-white peach,gram
-sour cherry,gram
-pluot,gram
-avocado,gram
-sapote,gram
-breadfruit,gram
-soursop,gram
-jackfruit,gram
-durian,gram
-cherimoya,gram
-santol,gram
-pawpaw,gram
-black sapote,gram
-canned tomatoes,gram
-canned corn,gram
-canned peas,gram
-canned carrots,gram
-canned green beans,gram
-canned mushrooms,gram
-canned artichoke hearts,gram
-canned beets,gram
-canned pumpkin,gram
-canned olives,gram
-canned peaches,gram
-canned pineapples,gram
-canned pears,gram
-canned cherries,gram
-canned apricots,gram
-canned mango,gram
-canned mandarin oranges,gram
-canned fruit cocktail,gram
-canned lychee,gram
-canned apples,gram
-canned black beans,gram
-canned kidney beans,gram
-canned pinto beans,gram
-canned chickpeas,gram
-canned navy beans,gram
-canned lima beans,gram
-canned cannellini beans,gram
-canned refried beans,gram
-canned baked beans,gram
-canned tuna,gram
-canned salmon,gram
-canned sardines,gram
-canned mackerel,gram
-canned anchovies,gram
-canned clams,gram
-canned crab,gram
-canned oysters,gram
-canned shrimp,gram
-canned trout,gram
-rice,gram
-quinoa,gram
-bulgur,gram
-barley,gram
-farro,gram
-millet,gram
-oats,gram
-spelt,gram
-sorghum,gram
-freekeh,gram
-white rice,gram
-white rice,gram
-couscous,gram
-semolina,gram
-white flour,gram
-cornmeal,gram
-polenta,gram
-pasta,gram
-cracked wheat,gram
-wheat bran,gram
-corn grits,gram
-amaranth,gram
-buckwheat,gram
-chia,gram
-quinoa,gram
-teff,gram
-millet,gram
-spelt,gram
-kamut,gram
-emmer,gram
-einkorn,gram
-spaghetti,gram
-penne,gram
-fusilli,gram
-macaroni,gram
-lasagna,gram
-fettuccine,gram
-linguine,gram
-farfalle,gram
-rigatoni,gram
-rotini,gram
-all-purpose flour,gram
-whole wheat flour,gram
-bread flour,gram
-cake flour,gram
-self-rising flour,gram
-almond flour,gram
-coconut flour,gram
-oat flour,gram
-rye flour,gram
-gluten-free flour,gram
-white sugar,gram
-brown sugar,gram
-powdered sugar,gram
-cane sugar,gram
-coconut sugar,gram
-raw sugar,gram
-turbinado sugar,gram
-muscovado sugar,gram
-demerara sugar,gram
-date sugar,gram
-cinnamon,gram
-nutmeg,gram
-clove,gram
-allspice,gram
-ginger,gram
-cardamom,gram
-cumin,gram
-paprika,gram
-turmeric,gram
-coriander,gram
-olive oil,liter
-vegetable oil,liter
-canola oil,liter
-sunflower oil,liter
-coconut oil,liter
-avocado oil,liter
-sesame oil,liter
-peanut oil,liter
-grapeseed oil,liter
-flaxseed oil,liter
-green olives,gram
-black olives,gram
-kalamata olives,gram
-castelvetrano olives,gram
-manzanilla olives,gram
-gaeta olives,gram
-nicoise olives,gram
-cerignola olives,gram
-picholine olives,gram
-ligurian olives,gram
-jarred pickles,gram
-jarred salsa,gram
-jarred pasta sauce,gram
-jarred olives,gram
-jarred artichokes,gram
-jarred capers,gram
-jarred sun-dried tomatoes,gram
-jarred peppers,gram
-jarred pesto,gram
-jarred horseradish,gram
-table salt,gram
-sea salt,gram
-kosher salt,gram
-pink salt,gram
-iodized salt,gram
-celtic salt,gram
-flaky salt,gram
-smoked salt,gram
-black salt,gram
-pickling salt,gram
-milk,liter
-whole milk,liter
-skim milk,liter
-low fat milk,liter
-semi-skimmed milk,liter
-raw milk,liter
-buttermilk,liter
-heavy cream,liter
-whipping cream,liter
-light cream,liter
-sour cream,liter
-half-and-half,liter
-evaporated milk,liter
-sweetened condensed milk,liter
-goat milk,liter
-sheep milk,liter
-buffalo milk,liter
-camel milk,liter
-lactose-free milk,liter
-almond milk,liter
-soy milk,liter
-oat milk,liter
-coconut milk,liter
-rice milk,liter
-cashew milk,liter
-pea milk,liter
-hemp milk,liter
-macadamia milk,liter
-hazelnut milk,liter
-chocolate milk,liter
-strawberry milk,liter
-buttermilk liquid,liter
-water,liter
-sparkling water,liter
-mineral water,liter
-coconut water,liter
-tonic water,liter
-club soda,liter
-apple juice,liter
-orange juice,liter
-grapefruit juice,liter
-lemon juice,liter
-lime juice,liter
-pomegranate juice,liter
-grape juice,liter
-cranberry juice,liter
-pineapple juice,liter
-tomato juice,liter
-carrot juice,liter
-peach nectar,liter
-pear juice,liter
-mango juice,liter
-cherry juice,liter
-prune juice,liter
-aloe vera juice,liter
-beet juice,liter
-celery juice,liter
-kiwi juice,liter
-papaya juice,liter
-passion fruit juice,liter
-white vinegar,liter
-apple cider vinegar,liter
-balsamic vinegar,liter
-red wine vinegar,liter
-white wine vinegar,liter
-rice vinegar,liter
-champagne vinegar,liter
-malt vinegar,liter
-coconut vinegar,liter
-black vinegar,liter
-soy sauce,liter
-dark soy sauce,liter
-tamari,liter
-fish sauce,liter
-oyster sauce,liter
-worcestershire sauce,liter
-hot sauce,liter
-liquid smoke,liter
-pomegranate molasses,liter
-maple syrup,liter
-honey (liquid),liter
-agave nectar,liter
-molasses,liter
-corn syrup,liter
-glucose syrup,liter
-rose water,liter
-orange blossom water,liter
-vanilla extract,liter
-almond extract,liter
-peppermint extract,liter
-lemon extract,liter
-barbecue sauce,liter
-ketchup,liter
-mustard (liquid),liter
-mayonnaise,liter
-ranch dressing,liter
-caesar dressing,liter
-hot chili sauce,liter
-sriracha,liter
-tabasco sauce,liter
+﻿ing_id,name,unit
+1500,اسفناج,gram
+1501,کاهو,gram
+1502,کیل,gram
+1503,آروگولا,gram
+1504,کلم سبز کولارد,gram
+1505,برگ خردل,gram
+1506,شاهی آبی,gram
+1507,چارد سوئیسی,gram
+1508,کاهو رومی,gram
+1509,بوک چوی,gram
+1510,هویج,gram
+1511,سیب‌زمینی,gram
+1512,چغندر,gram
+1513,تربچه,gram
+1514,شلغم,gram
+1515,پارسنیپ,gram
+1516,سیب‌زمینی شیرین,gram
+1517,دایکون,gram
+1518,روتاباگا,gram
+1519,کرفس ریشه,gram
+1520,بروکلی,gram
+1521,گل‌کلم,gram
+1522,کلم,gram
+1523,کلم بروکسل,gram
+1524,کلم قمری,gram
+1525,رادیکیو,gram
+1526,کلم ساووی,gram
+1527,پیاز,gram
+1528,سیر,gram
+1529,تره فرنگی,gram
+1530,موسیر,gram
+1531,پیازچه,gram
+1532,تره,gram
+1533,پیاز بهاری,gram
+1534,رامپس,gram
+1535,پیاز مروارید,gram
+1536,سیر فیل,gram
+1537,کرفس,gram
+1538,مارچوبه,gram
+1539,ریواس,gram
+1540,رازیانه,gram
+1541,پیاز سبز,gram
+1542,ساقه چارد,gram
+1543,ساقه بروکلی,gram
+1544,جوانه بامبو,gram
+1545,علف لیمو,gram
+1546,لوبیا سیاه,gram
+1547,لوبیا کلیوی,gram
+1548,لوبیا پینتو,gram
+1549,لوبیا نیروی,gram
+1550,لوبیا لیما,gram
+1551,لوبیا کانلینی,gram
+1552,دانه سویا,gram
+1553,لوبیا آدزوکی,gram
+1554,لوبیا مونگ,gram
+1555,لوبیا فاوا,gram
+1556,نخود,gram
+1557,نخود سبز,gram
+1558,نخود برفی,gram
+1559,نخود قندی,gram
+1560,لوبیا چشم‌بلبلی,gram
+1561,نخود کبوتر,gram
+1562,نخود زرد,gram
+1563,نخود شکسته,gram
+1564,نخود سفید,gram
+1565,نخود مزرعه,gram
+1566,عدس قرمز,gram
+1567,عدس سبز,gram
+1568,عدس زرد,gram
+1569,عدس قهوه‌ای,gram
+1570,عدس سیاه,gram
+1571,عدس نارنجی,gram
+1572,عدس فرانسوی,gram
+1573,عدس پاردینا اسپانیایی,gram
+1574,عدس بلوگا,gram
+1575,عدس طلایی,gram
+1576,نخود جوانه‌زده,gram
+1577,عدس جوانه‌زده,gram
+1578,سویای جوانه‌زده,gram
+1579,لوبیا مونگ جوانه‌زده,gram
+1580,لوبیا آدزوکی جوانه‌زده,gram
+1581,لوبیا سیاه جوانه‌زده,gram
+1582,لوبیا کلیوی جوانه‌زده,gram
+1583,لوبیا پینتو جوانه‌زده,gram
+1584,لوبیا نیروی جوانه‌زده,gram
+1585,نخود سبز جوانه‌زده,gram
+1586,مرغ,gram
+1587,بوقلمون,gram
+1588,اردک,gram
+1589,غاز,gram
+1590,بلدرچین,gram
+1591,قرقاول,gram
+1592,مرغ گینه,gram
+1593,کبوتر جوان,gram
+1594,شترمرغ,gram
+1595,کبک,gram
+1596,گوشت گاو,gram
+1597,گوشت خوک,gram
+1598,گوشت آهو,gram
+1599,گوشت بره,gram
+1600,گوشت گوسفند,gram
+1601,بیزون,gram
+1602,بز,gram
+1603,الک گوزن,gram
+1604,گراز وحشی,gram
+1605,کاریبو,gram
+1606,سالمون,gram
+1607,میگو,gram
+1608,ماهی تن,gram
+1609,ماهی کاد,gram
+1610,ماهی هادوک,gram
+1611,خرچنگ,gram
+1612,شاه‌خرچنگ,gram
+1613,صدف اسکالوپ,gram
+1614,ماهی خال‌مخالی,gram
+1615,هشت‌پا,gram
+1616,خرگوش,gram
+1617,آهو,gram
+1618,بوفالو,gram
+1619,سنجاب,gram
+1620,گروز,gram
+1621,پرتقال,gram
+1622,لیمو,gram
+1623,لایم,gram
+1624,گریپ‌فروت,gram
+1625,ماندارین,gram
+1626,نارنگی,gram
+1627,پوملو,gram
+1628,کامکوات,gram
+1629,برگاموت,gram
+1630,یوزو,gram
+1631,توت‌فرنگی,gram
+1632,بلوبری,gram
+1633,تمشک,gram
+1634,شاه‌توت,gram
+1635,کرنبری,gram
+1636,توت گوجی,gram
+1637,بویزن‌بری,gram
+1638,الدربری,gram
+1639,توت,gram
+1640,هاکل‌بری,gram
+1641,موز,gram
+1642,آناناس,gram
+1643,انبه,gram
+1644,پاپایا,gram
+1645,نارگیل,gram
+1646,گواوا,gram
+1647,لیچی,gram
+1648,میوه گل‌ساعتی,gram
+1649,کیوی,gram
+1650,میوه اژدها,gram
+1651,هلو,gram
+1652,آلو,gram
+1653,گیلاس,gram
+1654,زردآلو,gram
+1655,شلیل,gram
+1656,گیلاس سیاه,gram
+1657,هلو سفید,gram
+1658,گیلاس ترش,gram
+1659,پلوت,gram
+1660,آووکادو,gram
+1661,ساپوته,gram
+1662,میوه نان,gram
+1663,سورسوپ,gram
+1664,جک‌فروت,gram
+1665,دوریان,gram
+1666,چریمویا,gram
+1667,سانتول,gram
+1668,پاپاو,gram
+1669,ساپوته سیاه,gram
+1670,گوجه‌فرنگی کنسروی,gram
+1671,ذرت کنسروی,gram
+1672,نخود سبز کنسروی,gram
+1673,هویج کنسروی,gram
+1674,لوبیا سبز کنسروی,gram
+1675,قارچ کنسروی,gram
+1676,قلب کنگر کنسروی,gram
+1677,چغندر کنسروی,gram
+1678,کدو حلوایی کنسروی,gram
+1679,زیتون کنسروی,gram
+1680,هلو کنسروی,gram
+1681,آناناس کنسروی,gram
+1682,گلابی کنسروی,gram
+1683,گیلاس کنسروی,gram
+1684,زردآلو کنسروی,gram
+1685,انبه کنسروی,gram
+1686,نارنگی کنسروی,gram
+1687,کوکتل میوه کنسروی,gram
+1688,لیچی کنسروی,gram
+1689,سیب کنسروی,gram
+1690,لوبیا سیاه کنسروی,gram
+1691,لوبیا کلیوی کنسروی,gram
+1692,لوبیا پینتو کنسروی,gram
+1693,نخود کنسروی,gram
+1694,لوبیا نیروی کنسروی,gram
+1695,لوبیا لیما کنسروی,gram
+1696,لوبیا کانلینی کنسروی,gram
+1697,لوبیا سرخ‌شده کنسروی,gram
+1698,لوبیا پخته کنسروی,gram
+1699,تن کنسروی,gram
+1700,سالمون کنسروی,gram
+1701,ساردین کنسروی,gram
+1702,خال‌مخالی کنسروی,gram
+1703,آنچوی کنسروی,gram
+1704,صدف دوکفه‌ای کنسروی,gram
+1705,خرچنگ کنسروی,gram
+1706,صدف چروک کنسروی,gram
+1707,میگو کنسروی,gram
+1708,قزل‌آلا کنسروی,gram
+1709,برنج,gram
+1710,کینوا,gram
+1711,بلغور,gram
+1712,جو,gram
+1713,فارو,gram
+1714,ارزن,gram
+1715,جو دوسر,gram
+1716,اسپلت,gram
+1717,سورگوم,gram
+1718,فریکه,gram
+1719,برنج سفید,gram
+1720,کوسکوس,gram
+1721,سمولینا,gram
+1722,آرد سفید,gram
+1723,آرد ذرت,gram
+1724,پولنتا,gram
+1725,پاستا,gram
+1726,گندم شکسته,gram
+1727,سبوس گندم,gram
+1728,گریتس ذرت,gram
+1729,آمارانت,gram
+1730,گندم سیاه,gram
+1731,چیا,gram
+1732,تف,gram
+1733,کاموت,gram
+1734,امر,gram
+1735,آینکورن,gram
+1736,اسپاگتی,gram
+1737,پنه,gram
+1738,فوزیلی,gram
+1739,ماکارونی,gram
+1740,لازانیا,gram
+1741,فتوشینی,gram
+1742,لینگوئینی,gram
+1743,فارفال,gram
+1744,ریگاتونی,gram
+1745,روتینی,gram
+1746,آرد همه‌کاره,gram
+1747,آرد گندم کامل,gram
+1748,آرد نان,gram
+1749,آرد کیک,gram
+1750,آرد خودورزآور,gram
+1751,آرد بادام,gram
+1752,آرد نارگیل,gram
+1753,آرد جو دوسر,gram
+1754,آرد چاودار,gram
+1755,آرد بدون گلوتن,gram
+1756,شکر سفید,gram
+1757,شکر قهوه‌ای,gram
+1758,شکر پودری,gram
+1759,شکر نیشکر,gram
+1760,شکر نارگیل,gram
+1761,شکر خام,gram
+1762,شکر توربینادو,gram
+1763,شکر موسکووادو,gram
+1764,شکر دمیرارا,gram
+1765,شکر خرما,gram
+1766,دارچین,gram
+1767,جوز هندی,gram
+1768,میخک,gram
+1769,آل‌اسپایس,gram
+1770,زنجبیل,gram
+1771,هل,gram
+1772,زیره,gram
+1773,پاپریکا,gram
+1774,زردچوبه,gram
+1775,گشنیز,gram
+1776,روغن زیتون,mililiter
+1777,روغن گیاهی,mililiter
+1778,روغن کانولا,mililiter
+1779,روغن آفتابگردان,mililiter
+1780,روغن نارگیل,mililiter
+1781,روغن آووکادو,mililiter
+1782,روغن کنجد,mililiter
+1783,روغن بادام‌زمینی,mililiter
+1784,روغن هسته انگور,mililiter
+1785,روغن بذر کتان,mililiter
+1786,زیتون سبز,gram
+1787,زیتون سیاه,gram
+1788,زیتون کالاماتا,gram
+1789,زیتون کاستلوتزانو,gram
+1790,زیتون مانزانیلا,gram
+1791,زیتون گائتا,gram
+1792,زیتون نیسواز,gram
+1793,زیتون چرینیولا,gram
+1794,زیتون پیشولین,gram
+1795,زیتون لیگوریا,gram
+1796,خیارشور شیشه‌ای,gram
+1797,سالسا شیشه‌ای,gram
+1798,سس پاستا شیشه‌ای,gram
+1799,زیتون شیشه‌ای,gram
+1800,کنگر شیشه‌ای,gram
+1801,کبر شیشه‌ای,gram
+1802,گوجه‌فرنگی خشک‌شده شیشه‌ای,gram
+1803,فلفل شیشه‌ای,gram
+1804,پستو شیشه‌ای,gram
+1805,ترب کوهی شیشه‌ای,gram
+1806,نمک سفره,gram
+1807,نمک دریا,gram
+1808,نمک کوشر,gram
+1809,نمک صورتی,gram
+1810,نمک یددار,gram
+1811,نمک سلتیک,gram
+1812,نمک ورقه‌ای,gram
+1813,نمک دودی,gram
+1814,نمک سیاه,gram
+1815,نمک ترشی,gram
+1816,شیر,mililiter
+1817,شیر کامل,mililiter
+1818,شیر بدون چربی,mililiter
+1819,شیر کم‌چرب,mililiter
+1820,شیر نیمه‌چرب,mililiter
+1821,شیر خام,mililiter
+1822,باترمیلک,mililiter
+1823,خامه سنگین,mililiter
+1824,خامه زدن,mililiter
+1825,خامه سبک,mililiter
+1826,خامه ترش,mililiter
+1827,هالف‌اند‌هالف,mililiter
+1828,شیر تغلیظ‌شده,mililiter
+1829,شیر تغلیظ‌شده شیرین,mililiter
+1830,شیر بز,mililiter
+1831,شیر گوسفند,mililiter
+1832,شیر گاومیش,mililiter
+1833,شیر شتر,mililiter
+1834,شیر بدون لاکتوز,mililiter
+1835,شیر بادام,mililiter
+1836,شیر سویا,mililiter
+1837,شیر جو دوسر,mililiter
+1838,شیر نارگیل,mililiter
+1839,شیر برنج,mililiter
+1840,شیر بادام‌هندی,mililiter
+1841,شیر نخود,mililiter
+1842,شیر شاهدانه,mililiter
+1843,شیر ماکادمیا,mililiter
+1844,شیر فندق,mililiter
+1845,شیر شکلات,mililiter
+1846,شیر توت‌فرنگی,mililiter
+1847,مایع باترمیلک,mililiter
+1848,آب,mililiter
+1849,آب گازدار,mililiter
+1850,آب معدنی,mililiter
+1851,آب نارگیل,mililiter
+1852,آب تونیک,mililiter
+1853,سودای کلاب,mililiter
+1854,آب سیب,mililiter
+1855,آب پرتقال,mililiter
+1856,آب گریپ‌فروت,mililiter
+1857,آب لیمو,mililiter
+1858,آب لایم,mililiter
+1859,آب انار,mililiter
+1860,آب انگور,mililiter
+1861,آب کرنبری,mililiter
+1862,آب آناناس,mililiter
+1863,آب گوجه‌فرنگی,mililiter
+1864,آب هویج,mililiter
+1865,شهد هلو,mililiter
+1866,آب گلابی,mililiter
+1867,آب انبه,mililiter
+1868,آب گیلاس,mililiter
+1869,آب آلو خشک,mililiter
+1870,آب آلوئه‌ورا,mililiter
+1871,آب چغندر,mililiter
+1872,آب کرفس,mililiter
+1873,آب کیوی,mililiter
+1874,آب پاپایا,mililiter
+1875,آب گل‌ساعتی,mililiter
+1876,سرکه سفید,mililiter
+1877,سرکه سیب,mililiter
+1878,سرکه بالزامیک,mililiter
+1879,سرکه شراب قرمز,mililiter
+1880,سرکه شراب سفید,mililiter
+1881,سرکه برنج,mililiter
+1882,سرکه شامپاین,mililiter
+1883,سرکه مالت,mililiter
+1884,سرکه نارگیل,mililiter
+1885,سرکه سیاه,mililiter
+1886,سس سویا,mililiter
+1887,سس سویای تیره,mililiter
+1888,تاماری,mililiter
+1889,سس ماهی,mililiter
+1890,سس صدف,mililiter
+1891,سس ووسترشایر,mililiter
+1892,سس تند,mililiter
+1893,دود مایع,mililiter
+1894,شیره انار,mililiter
+1895,شربت افرا,mililiter
+1896,عسل (مایع),mililiter
+1897,شهد آگاو,mililiter
+1898,ملاس,mililiter
+1899,شربت ذرت,mililiter
+1900,شربت گلوکز,mililiter
+1901,گلاب,mililiter
+1902,عرق بهار نارنج,mililiter
+1903,عصاره وانیل,mililiter
+1904,عصاره بادام,mililiter
+1905,عصاره نعنا فلفلی,mililiter
+1906,عصاره لیمو,mililiter
+1907,سس باربیکیو,mililiter
+1908,کچاپ,mililiter
+1909,خردل (مایع),mililiter
+1910,مایونز,mililiter
+1911,سس رنچ,mililiter
+1912,سس سزار,mililiter
+1913,سس فلفل تند,mililiter
+1914,سری‌راچا,mililiter
+1915,سس تاباسکو,mililiter

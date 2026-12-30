@@ -46,6 +46,7 @@ def sign_up(user, password):
             db.add_user(info)
             _current_user = user
             _pending_password = None #کاربرد موقعیه که نت یبار قطع بود
+            _pending_user = None
             sync_set()
             kitchen_db.init_db(_current_user)
             return "SUCCESS_SIGN_UP"

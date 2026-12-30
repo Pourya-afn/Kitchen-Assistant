@@ -1,6 +1,7 @@
 import mysql.connector as sql
 import os
 from dotenv import load_dotenv
+import bcrypt
 
 load_dotenv()
 
@@ -15,27 +16,45 @@ def get_connection():
         charset="utf8mb4",
     )
 
+def hash_password(plain_password: str) -> str:
+    hashed = bcrypt.hashpw(plain_password.encode("utf-8"), bcrypt.gensalt())
+    return hashed.decode("utf-8")
+
+def verify_password(plain_password: str, stored_hash: str) -> bool:
+    return bcrypt.checkpw(
+        plain_password.encode("utf-8"),
+        stored_hash.encode("utf-8"),
+    )
+
 def add_user(info):
+    # فرض: info = (username, password, sub)
+    username, plain_password, sub = info
+    password_hash = hash_password(plain_password)
     try:
         with get_connection() as mydb:
             with mydb.cursor() as mycursor:
-                placeholders = ", ".join(["%s"] * len(info))
-                sql_str = f"INSERT INTO users (username, password, sub) VALUES ({placeholders})"
-                mycursor.execute(sql_str, info)
+                sql_str = "INSERT INTO users (username, password, sub) VALUES (%s, %s, %s)"
+                mycursor.execute(sql_str, (username, password_hash, sub))
                 mydb.commit()
     except sql.Error as err:
         raise err
 
 def check_user(info):
+    # فرض: info = (username, password)
+    username, plain_password = info
     try:
         with get_connection() as mydb:
             with mydb.cursor() as mycursor:
-                sql_str = "SELECT * FROM users WHERE username = %s AND password = %s"
-                mycursor.execute(sql_str, info)
-                user = mycursor.fetchone()
-                return user is not None
+                sql_str = "SELECT password FROM users WHERE username = %s"
+                mycursor.execute(sql_str, (username,))
+                row = mycursor.fetchone()
+                if row is None:
+                    return False
+                stored_hash = row[0]
+                return verify_password(plain_password, stored_hash)
     except sql.Error as err:
         raise err
+
 
 def sync_inventory_to_mysql(last_user_id, local_items):
     """
